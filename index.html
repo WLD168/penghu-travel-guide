@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>澎湖三天兩夜・慢旅手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf6ee;
+      --paper-card: #fffdf9;
+      --ocean: #143642;
+      --sea: #1e6f7e;
+      --sea-soft: #e6f1f3;
+      --terracotta: #c45b3b;
+      --cactus: #a83b4a;
+      --basalt: #2d3136;
+      --sand: #e3dac8;
+      --muted: #5f6c72;
+      --shadow: 0 12px 36px rgba(20, 54, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #ece6da;
+      color: var(--basalt);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Top Nav (Screen Only) ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(250, 246, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .topbar-brand {
+      font-family: "Noto Serif TC", serif;
+      font-weight: 700;
+      color: var(--ocean);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .topbar-nav a {
+      text-decoration: none;
+      color: var(--ocean);
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar-nav a:hover {
+      background: var(--sea-soft);
+      color: var(--sea);
+    }
+
+    .btn-print {
+      background: var(--ocean);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-print:hover {
+      background: var(--sea);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Handbook Container ---------- */
+    .book {
+      max-width: 900px;
+      margin: 28px auto 60px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .page {
+      background: var(--paper);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(227, 218, 200, 0.9);
+    }
+
+    .page-inner {
+      padding: 40px 44px;
+    }
+
+    /* ---------- Cover Page ---------- */
+    .cover {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      max-height: 1120px;
+      width: 100%;
+      overflow: hidden;
+      background: #e8e1d3;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 246, 238, 0.58) 0%,
+        rgba(250, 246, 238, 0.25) 28%,
+        rgba(250, 246, 238, 0) 48%,
+        rgba(20, 54, 66, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 48px 50px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover-kicker {
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      font-weight: 700;
+      padding: 6px 16px;
+      border-top: 1px solid rgba(20, 54, 66, 0.4);
+      border-bottom: 1px solid rgba(20, 54, 66, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(64px, 11vw, 108px);
+      font-weight: 900;
+      color: var(--ocean);
+      line-height: 1.05;
+      letter-spacing: 0.22em;
+      margin-left: 0.22em;
+      text-shadow: 0 2px 18px rgba(250, 246, 238, 0.9);
+    }
+
+    .cover-subtitle {
+      margin-top: 14px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(18px, 2.8vw, 24px);
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.16em;
+      margin-left: 0.16em;
+      text-shadow: 0 1px 12px rgba(250, 246, 238, 0.95);
+    }
+
+    .cover-desc {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--ocean);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .cover-badge-row {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(250, 246, 238, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(20, 54, 66, 0.15);
+      font-size: 12px;
+      color: var(--ocean);
+      letter-spacing: 0.06em;
+    }
+
+    .cover-badge-row strong {
+      color: var(--terracotta);
+    }
+
+    /* ---------- Section Headers ---------- */
+    .sec-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ocean);
+    }
+
+    .sec-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ocean);
+      letter-spacing: 0.04em;
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ---------- Overview Cards ---------- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-top: 4px solid var(--sea);
+      border-radius: 10px;
+      padding: 18px 16px;
+    }
+
+    .summary-card.d1 { border-top-color: var(--sea); }
+    .summary-card.d2 { border-top-color: var(--terracotta); }
+    .summary-card.d3 { border-top-color: var(--cactus); }
+
+    .summary-card .day-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .summary-card h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+      color: var(--ocean);
+      margin: 6px 0 8px;
+    }
+
+    .summary-card p {
+      font-size: 13.5px;
+      color: #465359;
+    }
+
+    /* ---------- Season Toggle ---------- */
+    .season-box {
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .season-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .season-head h4 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 17px;
+      color: var(--ocean);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: #efe9dc;
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--ocean);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn.active {
+      background: var(--ocean);
+      color: #fff;
+    }
+
+    .season-panel {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .season-panel.active {
+      display: grid;
+    }
+
+    .tip-item {
+      background: var(--paper);
+      border-left: 3px solid var(--sea);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+    }
+
+    .tip-item strong {
+      color: var(--ocean);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ---------- Hero Banner Inside Chapters ---------- */
+    .chapter-banner {
+      width: 100%;
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chapter-banner-cap {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      background: rgba(20, 54, 66, 0.78);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--sand);
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 19px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sea);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--sea);
+    }
+
+    .tl-item.highlight::before {
+      background: var(--terracotta);
+      box-shadow: 0 0 0 2px var(--terracotta);
+    }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .tl-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sea);
+      background: var(--sea-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tl-item.highlight .tl-time {
+      color: var(--terracotta);
+      background: #faece7;
+    }
+
+    .tl-place {
+      font-family: "Noto Serif TC", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ocean);
+    }
+
+    .tl-desc {
+      font-size: 13.8px;
+      color: #465359;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: #faece7;
+      border-left: 4px solid var(--terracotta);
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: #4a2a20;
+    }
+
+    .callout strong {
+      color: var(--terracotta);
+    }
+
+    /* ---------- Two-col Info Card ---------- */
+    .split-feature {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .split-feature img {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .split-feature-body {
+      padding: 18px 20px;
+    }
+
+    .split-feature-body h4 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+      color: var(--ocean);
+      margin-bottom: 6px;
+    }
+
+    .split-feature-body p {
+      font-size: 13.5px;
+      color: #465359;
+    }
+
+    /* ---------- Food & Souvenir Grid ---------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .list-card {
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .list-card h4 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+      color: var(--ocean);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--sand);
+    }
+
+    .list-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.6px;
+    }
+
+    .list-card li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .list-card li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--terracotta);
+      font-size: 11px;
+    }
+
+    .list-card strong {
+      color: var(--ocean);
+    }
+
+    /* ---------- Checklist ---------- */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .check-group {
+      background: var(--paper-card);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .check-group h4 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 16px;
+      color: var(--ocean);
+      margin-bottom: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13.8px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sea);
+      cursor: pointer;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* ---------- Emergency Table ---------- */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.8px;
+      background: var(--paper-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--sand);
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--sand);
+      text-align: left;
+    }
+
+    .info-table th {
+      background: var(--sea-soft);
+      color: var(--ocean);
+      font-weight: 700;
+      width: 38%;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ---------- Notes Area ---------- */
+    .memo-area {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px 16px;
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #fffdf9 0px,
+        #fffdf9 31px,
+        #ece4d4 32px
+      );
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 32px;
+      color: var(--basalt);
+      resize: vertical;
+    }
+
+    .memo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-colophon {
+      text-align: center;
+      padding: 18px 20px 30px;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Bottom Mobile Nav (Mobile Only) ---------- */
+    .bottom-nav {
+      display: none;
+    }
+
+    /* ---------- Responsive (Mobile-First Polish) ---------- */
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        font-size: 15px;
+      }
+      .topbar {
+        padding: 9px 14px;
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .btn-print {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+      .book {
+        margin: 12px auto 24px;
+        padding: 0 10px;
+        gap: 18px;
+      }
+      .page {
+        border-radius: 14px;
+      }
+      .page-inner {
+        padding: 22px 16px;
+      }
+      .cover {
+        aspect-ratio: 3 / 4.2;
+        max-height: none;
+      }
+      .cover-content {
+        padding: 28px 18px 0;
+      }
+      .cover-kicker {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+      }
+      .cover-title {
+        font-size: 62px;
+      }
+      .cover-subtitle {
+        font-size: 16px;
+        letter-spacing: 0.12em;
+        margin-top: 8px;
+      }
+      .cover-desc {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .cover-badge-row {
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        font-size: 11px;
+        padding: 9px 12px;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+      }
+      .sec-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+      .sec-title {
+        font-size: 23px;
+      }
+      .sec-sub {
+        text-align: left;
+        font-size: 12.5px;
+      }
+      .chapter-banner {
+        height: 190px;
+      }
+      .grid-3,
+      .grid-2,
+      .check-grid,
+      .season-panel,
+      .split-feature {
+        grid-template-columns: 1fr;
+      }
+      .season-box {
+        padding: 16px 14px;
+      }
+      .toggle-group {
+        width: 100%;
+      }
+      .toggle-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+      .timeline {
+        padding-left: 22px;
+        gap: 12px;
+      }
+      .tl-item {
+        padding: 12px 14px;
+      }
+      .tl-item::before {
+        left: -20px;
+        top: 17px;
+        width: 10px;
+        height: 10px;
+      }
+      .tl-place {
+        font-size: 16px;
+      }
+      .check-item {
+        padding: 8px 0;
+        min-height: 44px;
+      }
+      .check-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .info-table th,
+      .info-table td {
+        display: block;
+        width: 100%;
+        padding: 8px 12px;
+      }
+      .info-table th {
+        border-bottom: none;
+        padding-bottom: 2px;
+        font-size: 12.5px;
+      }
+      .info-table td {
+        padding-top: 2px;
+        padding-bottom: 10px;
+      }
+      .memo-area {
+        font-size: 16px; /* Prevents iOS auto-zoom on focus */
+      }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 120;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        background: rgba(250, 246, 238, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--sand);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 18px rgba(20, 54, 66, 0.08);
+      }
+      .bottom-nav a {
+        text-decoration: none;
+        color: var(--ocean);
+        font-size: 11px;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 46px;
+        border-radius: 10px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .bottom-nav a:active,
+      .bottom-nav a.active {
+        background: var(--sea-soft);
+        color: var(--sea);
+        font-weight: 700;
+      }
+      .bottom-nav .nav-ico {
+        font-size: 15px;
+        line-height: 1;
+      }
+    }
+
+    /* ---------- Print Styles (A4 / PDF) ---------- */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #fff;
+        padding-bottom: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar,
+      .bottom-nav {
+        display: none !important;
+      }
+      .book {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        gap: 0;
+      }
+      .page {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .cover {
+        max-height: none;
+        height: 270mm;
+      }
+      .page-inner {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-brand">澎湖慢旅手冊</div>
+    <nav class="topbar-nav">
+      <a href="#cover">封面</a>
+      <a href="#overview">總覽與季節</a>
+      <a href="#day1">Day 1 湖西＆市區</a>
+      <a href="#day2">Day 2 北環海岸</a>
+      <a href="#day3">Day 3 美食＆賦歸</a>
+      <a href="#checklist">行前檢核＆緊急資訊</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">列印 / 存成 PDF</button>
+  </header>
+
+  <main class="book">
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <section id="cover" class="page cover">
+      <img src="assets/cover.jpg" alt="澎湖在地風格封面：玄武岩、跨海大橋、二崁硓𥑮石古厝與仙人掌" class="cover-img" />
+      <div class="cover-scrim"></div>
+      <div class="cover-content">
+        <div class="cover-kicker">PENGHU ISLAND · 3 DAYS 2 NIGHTS</div>
+        <h1 class="cover-title">澎湖</h1>
+        <div class="cover-subtitle">三天兩夜・海風與硓𥑮石慢旅手冊</div>
+        <div class="cover-desc">跨海大橋｜大菓葉玄武岩｜二崁古厝｜奎壁山摩西分海</div>
+      </div>
+      <div class="cover-badge-row">
+        <span><strong>ROUTE</strong>　馬公市區 ・ 湖西 ・ 白沙 ・ 西嶼</span>
+        <span><strong>THEME</strong>　玄武岩 × 珊瑚礁石 × 碧海藍天</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: OVERVIEW ==================== -->
+    <section id="overview" class="page">
+      <div class="page-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-tag">01 / Itinerary Overview</div>
+            <h2 class="sec-title">三天兩夜行程總覽</h2>
+          </div>
+          <div class="sec-sub">本島經典不趕路<br>可依潮汐與航班微調</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="summary-card d1">
+            <div class="day-num">DAY 01</div>
+            <h3>湖西秘境 × 老城夜色</h3>
+            <p>抵達澎湖 → 奎壁山摩西分海 → 南寮古厝 → 中央老街・天后宮・四眼井 → 觀音亭海邊散步</p>
+          </div>
+          <div class="summary-card d2">
+            <div class="day-num">DAY 02</div>
+            <h3>北環玄武岩 × 古厝光影</h3>
+            <p>後寮天堂路 → 通梁古榕 → 澎湖跨海大橋＆易家仙人掌冰 → 二崁古厝 → 大菓葉玄武岩 → 漁翁島燈塔</p>
+          </div>
+          <div class="summary-card d3">
+            <div class="day-num">DAY 03</div>
+            <h3>文康早餐 × 海岸賦歸</h3>
+            <p>文康早餐街（鐘記燒餅／肉粥） → 隘門或蒔裡沙灘 → 伴手禮採買 → 澎湖機場／碼頭返程</p>
+          </div>
+        </div>
+
+        <div class="season-box">
+          <div class="season-head">
+            <h4>季節旅遊切換指南</h4>
+            <div class="toggle-group" role="tablist" aria-label="季節切換">
+              <button class="toggle-btn active" type="button" onclick="switchSeason('winter', this)">冬季（10–4月）</button>
+              <button class="toggle-btn" type="button" onclick="switchSeason('summer', this)">春夏（4–9月）</button>
+            </div>
+          </div>
+
+          <div id="season-winter" class="season-panel active">
+            <div class="tip-item">
+              <strong>東北季風防風穿搭</strong>
+              秋冬常有強陣風，體感溫度偏低。必備防風外套、連帽衫、圍巾與好走防滑鞋。
+            </div>
+            <div class="tip-item">
+              <strong>交通首選：飛機＋租汽車</strong>
+              布袋港客輪秋冬多停航，建議搭機前往；跨海大橋側風強，同行者多時租汽車更安全舒適。
+            </div>
+            <div class="tip-item">
+              <strong>專攻本島深度漫遊</strong>
+              強風大浪常導致南海／吉貝跳島停航，把時間留給古厝、老街、地質景觀與在地海鮮最愜意。
+            </div>
+            <div class="tip-item">
+              <strong>淡季專屬優勢</strong>
+              遊客少、步調慢、住宿與機票相對好訂且實惠，還能品嚐肥美的當令土魠魚與鮮蚵。
+            </div>
+          </div>
+
+          <div id="season-summer" class="season-panel">
+            <div class="tip-item">
+              <strong>澎湖國際海上花火節</strong>
+              多於 5 月初至 7 月底在觀音亭登場。機票與住宿務必提早預訂，也可預約花火船從海上欣賞。
+            </div>
+            <div class="tip-item">
+              <strong>跳島最佳季節</strong>
+              海象平穩，Day 2 可改排「南海跳島（七美雙心石滬・望安）」或吉貝水上活動一日遊。
+            </div>
+            <div class="tip-item">
+              <strong>防曬與補水</strong>
+              海島紫外線極強，防曬乳、太陽眼鏡、遮陽帽、袖套與隨身水壺缺一不可。
+            </div>
+            <div class="tip-item">
+              <strong>船班與航班多元</strong>
+              除台灣各機場直飛外，嘉義布袋港、台南安平港等客輪航線在夏季皆有密集班次。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: DAY 1 ==================== -->
+    <section id="day1" class="page">
+      <div class="page-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-tag">02 / Day One</div>
+            <h2 class="sec-title">Day 1：湖西摩西分海 × 馬公老城漫遊</h2>
+          </div>
+          <div class="sec-sub">住宿建議：馬公市區<br>步調：輕鬆暖身</div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">上午</span>
+              <span class="tl-place">抵達澎湖 → 取車 → 民宿寄放行李</span>
+            </div>
+            <p class="tl-desc">於馬公機場（澎湖機場）或碼頭取租好的汽／機車，先到市區民宿放行李，準備展開第一天行程。</p>
+          </div>
+
+          <div class="tl-item highlight">
+            <div class="tl-top">
+              <span class="tl-time">下午（依潮汐調整）</span>
+              <span class="tl-place">奎壁山地質公園・摩西分海</span>
+            </div>
+            <p class="tl-desc">退潮時會露出一條約 300 公尺的礫石步道通往赤嶼，海水分成兩側非常壯觀。建議提前 20–40 分鐘抵達，完整看步道從水中浮現。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">15:30</span>
+              <span class="tl-place">南寮古厝聚落</span>
+            </div>
+            <p class="tl-desc">保存完整的傳統閩南硓𥑮石村落，彩色浮球秘境與古樸牛屎餅牆非常好拍，順路感受漁村慢生活。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">17:00</span>
+              <span class="tl-place">中央老街・澎湖天后宮・四眼井</span>
+            </div>
+            <p class="tl-desc">返回馬公市區散步：造訪全台歷史最悠久的天后宮、百年四眼井，在老街品嚐藥膳蛋或手工黑糖冰。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">19:00</span>
+              <span class="tl-place">在地海鮮晚餐 → 觀音亭海堤散步</span>
+            </div>
+            <p class="tl-desc">晚餐可選在地海鮮熱炒或鮮蚵料理；飯後到觀音亭休閒園區吹海風、看西瀛虹橋夜景（若逢花火節即在此欣賞煙火）。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>摩西分海潮汐安全鐵律：</strong>出發前務必先查當日公告通行時段。漲潮時海水會從<strong>步道兩側同時包抄</strong>，務必在通行結束前 <strong>30 分鐘折返岸上</strong>，並遵守現場旗幟（綠旗通行／紅旗禁止）與廣播指揮；建議穿包覆式防滑鞋，切勿赤腳踩礁岩。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: DAY 2 ==================== -->
+    <section id="day2" class="page">
+      <div class="chapter-banner">
+        <img src="assets/basalt.jpg" alt="澎湖大菓葉柱狀玄武岩與晴朗藍天倒影" />
+        <span class="chapter-banner-cap">西嶼・大菓葉柱狀玄武岩</span>
+      </div>
+
+      <div class="page-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-tag">03 / Day Two</div>
+            <h2 class="sec-title">Day 2：北環玄武岩 × 跨海大橋 × 古厝光影</h2>
+          </div>
+          <div class="sec-sub">路線：馬公 → 白沙 → 西嶼<br>全長來回約 70–80 公里</div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">09:00</span>
+              <span class="tl-place">後寮天堂路</span>
+            </div>
+            <p class="tl-desc">隱身在舊碼頭的蜿蜒海堤步道，漲潮時宛如一路走進碧藍大海中央，是北環最迷人的秘境視角。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">10:30</span>
+              <span class="tl-place">通梁古榕 &amp; 澎湖跨海大橋</span>
+            </div>
+            <p class="tl-desc">在通梁古榕的天然綠蔭拱門下乘涼，再到跨海大橋白拱地標合影，順道吃一支酸甜消暑的<strong>易家仙人掌冰</strong>。</p>
+          </div>
+
+          <div class="tl-item highlight">
+            <div class="tl-top">
+              <span class="tl-time">13:30</span>
+              <span class="tl-place">二崁古厝聚落</span>
+            </div>
+            <p class="tl-desc">欣賞澎湖最具代表性的硓𥑮石牆與閩南紅瓦燕尾屋脊，漫步文青小店，必試二崁杏仁茶與石花凍。</p>
+          </div>
+
+          <div class="tl-item highlight">
+            <div class="tl-top">
+              <span class="tl-time">15:00</span>
+              <span class="tl-place">大菓葉柱狀玄武岩</span>
+            </div>
+            <p class="tl-desc">火山熔岩冷卻後形成的六角柱狀奇景，雨後前方淺水池常能拍到壯闊的玄武岩倒影。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">16:30</span>
+              <span class="tl-place">漁翁島燈塔（西嶼燈塔）</span>
+            </div>
+            <p class="tl-desc">位在極西點的純白歐風燈塔，眺望無敵海景與夕陽餘暉，為北環畫下浪漫句點後返回馬公市區享用晚餐。</p>
+          </div>
+        </div>
+
+        <div class="split-feature">
+          <img src="assets/stone_weir.jpg" alt="澎湖七美雙心石滬空拍海景" />
+          <div class="split-feature-body">
+            <h4>春夏替代方案：南海跳島（雙心石滬）</h4>
+            <p>若你在 <strong>4–9 月海象平穩</strong> 時造訪，Day 2 也可替換為「南海一日遊」，搭船前往七美一覽經典的<strong>雙心石滬</strong>，並順遊望安花宅聚落。冬季東北季風期船班易停航，建議以本島北環為主。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: DAY 3 & FOOD ==================== -->
+    <section id="day3" class="page">
+      <div class="page-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-tag">04 / Day Three &amp; Local Tastes</div>
+            <h2 class="sec-title">Day 3：文康早餐街 × 美食與伴手禮</h2>
+          </div>
+          <div class="sec-sub">最後一天慢悠悠收尾<br>黑糖糕建議當天買</div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item highlight">
+            <div class="tl-top">
+              <span class="tl-time">08:00</span>
+              <span class="tl-place">文康早餐街</span>
+            </div>
+            <p class="tl-desc">早起感受澎湖最道地的早市活力！推薦窯烤老麵<strong>鐘記燒餅</strong>（干貝蔥蛋必點）、香菇肉粥或益豐豆漿店。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">10:00</span>
+              <span class="tl-place">隘門沙灘 / 蒔裡沙灘</span>
+            </div>
+            <p class="tl-desc">返程前最後一次看海踩白沙，挑一間海邊咖啡或靜靜吹海風，把澎湖的藍打包帶回家。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-time">11:30</span>
+              <span class="tl-place">馬公市區伴手禮採買 → 還車賦歸</span>
+            </div>
+            <p class="tl-desc">預留充裕時間採買名產、整理行李，前往機場或碼頭提前報到，滿載回憶踏上歸途。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="list-card">
+            <h4>在地必吃美食地圖</h4>
+            <ul>
+              <li><strong>易家仙人掌冰</strong>：跨海大橋旁經典代表，酸甜冰沙透著天然寶石紅。</li>
+              <li><strong>玉冠嫩仙草</strong>：馬公市區人氣排隊甜品，仙草冰磚搭滿配料超過癮。</li>
+              <li><strong>劉正港檸檬汁</strong>：酸甜解膩神器，吃完海鮮來一杯剛剛好。</li>
+              <li><strong>小管麵線 / 土魠魚羹</strong>：現撈海味湯頭鮮甜，來澎湖不容錯過的經典正餐。</li>
+              <li><strong>鮮蚵 / 在地海鮮</strong>：產地直送的牡蠣與小管，依季節還能品嚐限定海味。</li>
+            </ul>
+          </div>
+
+          <div class="list-card">
+            <h4>必買伴手禮清單</h4>
+            <ul>
+              <li><strong>黑糖糕</strong>：春仁、水月堂、黑妞、御品家（常溫約 2–3 天，建議回程前買）。</li>
+              <li><strong>干貝醬 / 小魚乾醬</strong>：拌飯拌麵炒菜萬用神器，海味濃郁超下飯。</li>
+              <li><strong>鹹餅</strong>：盛興餅店等老字號，胡椒蔥油酥脆感最適合配茶。</li>
+              <li><strong>奶油花生酥</strong>：正一等經典品牌，口感綿密不黏牙。</li>
+              <li><strong>澎湖花枝丸 &amp; 手工麵線</strong>：真材實料彈牙，日曬海風麵線耐煮 Q 彈。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: CHECKLIST & NOTES ==================== -->
+    <section id="checklist" class="page">
+      <div class="page-inner">
+        <div class="sec-header">
+          <div>
+            <div class="sec-tag">05 / Checklist &amp; Notes</div>
+            <h2 class="sec-title">行前檢核表 &amp; 實用資訊</h2>
+          </div>
+          <div class="sec-sub">勾選狀態自動儲存<br>列印成紙本也適用</div>
+        </div>
+
+        <div class="check-grid">
+          <div class="check-group">
+            <h4>證件與票券</h4>
+            <label class="check-item"><input type="checkbox" data-id="c1"><span>身分證 / 健保卡</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c2"><span>汽車 / 機車駕照（租車必帶）</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c3"><span>來回機票或船票憑證</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c4"><span>住宿訂房確認資訊</span></label>
+          </div>
+
+          <div class="check-group">
+            <h4>穿搭與個人裝備</h4>
+            <label class="check-item"><input type="checkbox" data-id="c5"><span>防風外套 / 保暖衣物（冬季必備）</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c6"><span>包覆式防滑鞋（摩西分海適用）</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c7"><span>防曬乳 / 太陽眼鏡 / 帽子</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c8"><span>行動電源、充電器、個人藥品</span></label>
+          </div>
+        </div>
+
+        <table class="info-table" aria-label="緊急聯絡與官方資訊">
+          <tr>
+            <th>緊急報案 / 醫療救護</th>
+            <td>警察局 <strong>110</strong>　｜　消防局・救護車 <strong>119</strong></td>
+          </tr>
+          <tr>
+            <th>部立澎湖醫院 / 三總澎湖分院</th>
+            <td>06-926-1151　｜　06-921-1111</td>
+          </tr>
+          <tr>
+            <th>澎湖縣旅遊處 / 澎管處</th>
+            <td>06-927-4400　｜　06-921-6521</td>
+          </tr>
+          <tr>
+            <th>官方潮汐與觀光網站</th>
+            <td>澎湖 Travel（penghu.taiwan.net.tw）｜澎管處（penghu-nsa.gov.tw）</td>
+          </tr>
+        </table>
+
+        <div style="margin-top: 26px;">
+          <h4 style="font-family:'Noto Serif TC',serif; color:var(--ocean); font-size:17px; margin-bottom:8px;">旅途筆記 / 預算隨手記</h4>
+          <textarea id="trip-memo" class="memo-area" placeholder="寫下航班時間、民宿地址、想吃的店或預算記錄…（會自動儲存在瀏覽器中）"></textarea>
+          <div class="memo-meta">
+            <span>※ 資料會自動儲存在本機瀏覽器，不會上傳網路。</span>
+            <span id="memo-status">已準備就緒</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        澎湖三天兩夜・慢旅手冊　｜　願你遇見最剛好的海風、光影與好天氣。
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="手機章節導覽">
+    <a href="#cover"><span class="nav-ico">🏝</span><span>封面</span></a>
+    <a href="#overview"><span class="nav-ico">🗺</span><span>總覽</span></a>
+    <a href="#day1"><span class="nav-ico">🌊</span><span>D1</span></a>
+    <a href="#day2"><span class="nav-ico">🪨</span><span>D2</span></a>
+    <a href="#day3"><span class="nav-ico">🍜</span><span>D3</span></a>
+    <a href="#checklist"><span class="nav-ico">✓</span><span>檢核</span></a>
+  </nav>
+
+  <script>
+    // Season toggle
+    function switchSeason(season, btn) {
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.season-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('season-' + season).classList.add('active');
+    }
+
+    // Persist checklist
+    const CHECK_PREFIX = 'penghu_handbook_check_';
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+      const key = CHECK_PREFIX + cb.dataset.id;
+      try {
+        if (localStorage.getItem(key) === '1') cb.checked = true;
+      } catch (e) {}
+      cb.addEventListener('change', () => {
+        try {
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+        } catch (e) {}
+      });
+    });
+
+    // Persist memo
+    const memoEl = document.getElementById('trip-memo');
+    const memoStatus = document.getElementById('memo-status');
+    const MEMO_KEY = 'penghu_handbook_memo';
+    try {
+      const saved = localStorage.getItem(MEMO_KEY);
+      if (saved) memoEl.value = saved;
+    } catch (e) {}
+
+    let timer;
+    memoEl.addEventListener('input', () => {
+      clearTimeout(timer);
+      memoStatus.textContent = '儲存中…';
+      timer = setTimeout(() => {
+        try {
+          localStorage.setItem(MEMO_KEY, memoEl.value);
+          memoStatus.textContent = '已自動儲存';
+        } catch (e) {
+          memoStatus.textContent = '瀏覽器未允許本機儲存';
+        }
+      }, 300);
+    });
+  </script>
+</body>
+</html>
